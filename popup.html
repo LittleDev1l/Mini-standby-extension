@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.7);
+      --accent: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --text: #f8fafc;
+      --btn-hover: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    }
+
+    body {
+      width: 350px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #tabList {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-item {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .tab-info {
+      flex: 1;
+      min-width: 0;
+      margin-right: 15px;
+    }
+
+    .tab-title {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .btn-standby {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
+    }
+
+    .btn-standby:hover {
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .btn-standby:active {
+      transform: scale(0.95);
+    }
+
+    .btn-standby.suspended {
+      background: #334155;
+      color: #94a3b8;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h3>⚡ Mini Standby</h3>
+<div class="stats-container">
+  <span id="ramSaved">0</span> <small>MB economizados</small>
+</div>
+<style>
+  .stats-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+    border: 1px dashed rgba(99, 102, 241, 0.3);
+  }
+  #ramSaved {
+    font-size: 20px;
+    font-weight: bold;
+    color: #03dac6;
+  }
+</style>
+
+  <div id="tabList"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
